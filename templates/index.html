@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Speech Sentiment Analyzer</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎙 Speech Sentiment Analyzer</h1>
+<p class="subtitle">Upload audio to detect sentiment</p>
+
+<form action="/analyze" method="post" enctype="multipart/form-data" id="uploadForm">
+
+<label class="file-label">
+<input type="file" name="audio" id="audioFile" required>
+<span>Select Audio File</span>
+</label>
+
+<button type="submit" class="analyze-btn">Analyze Audio</button>
+
+</form>
+
+<div id="loading" class="loading">
+<div class="spinner"></div>
+<p>Processing audio...</p>
+</div>
+
+{% if transcription %}
+
+<div class="result-card">
+
+<h3>📝 Transcription</h3>
+<p class="transcription">{{ transcription }}</p>
+
+<h3>📊 Sentiment</h3>
+
+<p class="sentiment 
+{% if sentiment[0]['label'] == 'POSITIVE' %}
+positive
+{% else %}
+negative
+{% endif %}
+">
+
+{{ sentiment[0]['label'] }}  
+({{ (sentiment[0]['score']*100)|round(2) }}%)
+
+</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
